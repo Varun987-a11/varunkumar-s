@@ -19,7 +19,7 @@ const TIMELINE = [
     sub: 'AJ Institute of Engineering & Technology, Mangaluru · CGPA: 7.92 / 10',
     points: [
       'Core coursework: Data Structures & Algorithms, Computer Networks, Operating Systems, DBMS, Object-Oriented Programming, AI, and Software Engineering.',
-      'Active participant in regional startup exhibitions, technical pitches, and prototype incubation initiatives.',
+      'Focused on full-stack systems architecture, concurrency-safe backends, and applied computer vision research.',
     ],
   },
   {

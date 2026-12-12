@@ -26,8 +26,8 @@ export default function App() {
 
         <SectionBlock id="s-achieve">
           <div className="bento-equal">
-            <Achievements />
             <Hobby />
+            <Achievements />
           </div>
         </SectionBlock>
 

@@ -10,6 +10,30 @@ const FILTERS = [
 
 const PROJECTS = [
   {
+    id: 'swagriha',
+    category: 'fullstack',
+    featured: true,
+    variant: 'swagriha-card',
+    roleTone: 'terracotta',
+    btnAccent: 'accent-terracotta',
+    cover: '/swagrihacover.png',
+    alt: 'Swagriha encrypted multi-tenant family coordination PWA preview',
+    status: 'status-live',
+    statusLabel: 'Live in Production',
+    roleTag: 'Solo Build · Concept → Multi-Tenant SaaS',
+    name: 'Swagriha — Multi-Tenant Encrypted Family OS',
+    desc: 'Designed and built solo end-to-end—starting as a single-household coordination concept I shipped for real daily use, then recently re-architected and launched as an isolated, zero-knowledge multi-tenant SaaS PWA. Enforces strict tenant isolation via 200+ lines of Firestore security rules, browser-side Web Crypto encryption (AES-256-GCM, PBKDF2, ECDH P-256), and an atomic financial ledger.',
+    highlights: [
+      'Built Solo End-to-End',
+      'v1 Concept → Multi-Tenant SaaS',
+      'AES-256-GCM + ECDH P-256 E2EE',
+      'runTransaction() Ledger & .xlsx',
+    ],
+    tags: ['React 19', 'Vite 8', 'Firebase 12', 'Web Crypto API', 'Firestore Rules', 'SheetJS', 'PWA'],
+    demo: 'https://swagriha.web.app',
+    github: 'https://github.com/Varun987-a11/family-app',
+  },
+  {
     id: 'vivaham',
     category: 'fullstack',
     featured: true,
@@ -31,30 +55,6 @@ const PROJECTS = [
     ],
     tags: ['React', 'Redux Toolkit', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB Atlas', 'Cloudinary', 'JWT'],
     demo: 'https://vivaham-frontend.vercel.app',
-  },
-  {
-    id: 'swagriha',
-    category: 'fullstack',
-    featured: true,
-    variant: 'swagriha-card',
-    roleTone: 'terracotta',
-    btnAccent: 'accent-terracotta',
-    cover: '/swagrihacover.png',
-    alt: 'Swagriha encrypted multi-tenant family coordination PWA preview',
-    status: 'status-live',
-    statusLabel: 'Live in Production',
-    roleTag: 'Zero-Knowledge SaaS PWA · Firebase',
-    name: 'Swagriha — Multi-Tenant Encrypted Family OS',
-    desc: 'Re-architected from a single-tenant household app into an isolated, zero-knowledge multi-tenant SaaS PWA. Combines 200+ lines of server-side Firestore tenant rules with browser-side Web Crypto encryption (AES-256-GCM, PBKDF2, ECDH P-256) and an atomic household financial ledger.',
-    highlights: [
-      'AES-256-GCM + ECDH P-256 E2EE',
-      'Firestore Multi-Tenant Rule Engine',
-      'runTransaction() Ledger & .xlsx Export',
-      'Zero-Flicker Auth & Solo Mode',
-    ],
-    tags: ['React 19', 'Vite 8', 'Firebase 12', 'Web Crypto API', 'Firestore Rules', 'SheetJS', 'PWA'],
-    demo: 'https://swagriha.web.app',
-    github: 'https://github.com/Varun987-a11/family-app',
   },
   {
     id: 'cropresq',
@@ -143,7 +143,7 @@ const VIVAHAM_STAGES = [
 
 const SWAGRIHA_BOOT = [
   '1. SplashScreen (authStateReady + #k stash)',
-  '2. Auth & Verified Email (getIdToken(true))',
+  '2. Auth & Verified Email (getIdToken)',
   '3. Atomic Family Setup / Invite',
   '4. VaultUnlock (Passphrase / ECDH)',
   '5. AppShell (Live E2EE Sync)',
@@ -178,6 +178,138 @@ function CaseStudyModal({ projectId, onClose }) {
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <div className={`modal-panel ${themeClass}`}>
+        {projectId === 'swagriha' && (
+          <>
+            <div className="modal-header">
+              <div>
+                <div className="modal-eyebrow">Solo Architecture Case Study · Zero-Knowledge PWA</div>
+                <h3 id="case-study-title" className="modal-title">
+                  Swagriha: Concept to Multi-Tenant SaaS
+                </h3>
+              </div>
+              <button type="button" className="modal-close" onClick={onClose} aria-label="Close modal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="modal-body">
+              <div className="modal-section">
+                <div className="modal-section-title">1. Evolution: Solo Concept (v1) → Multi-Tenant SaaS (v2)</div>
+                <div className="modal-grid">
+                  <div className="modal-box">
+                    <h4>Phase 1 — Initial Solo Concept</h4>
+                    <p>
+                      Built the first working prototype solo for one trusted household—validating shared groceries,
+                      tasks, chat, and expense tracking with real daily usage. Audited v1 and identified flat global
+                      collections, plaintext records, and auth reload flickers as blockers for public release.
+                    </p>
+                  </div>
+                  <div className="modal-box">
+                    <h4>Phase 2 — Recently Shipped Multi-Tenancy</h4>
+                    <p>
+                      Provisioned an isolated greenfield Firebase environment (<code>homesync-families-mt</code>) and
+                      shipped zero-knowledge multi-tenancy: strict tenant-partitioned subcollections, 200+ lines of
+                      Firestore rules, and browser-side Web Crypto E2EE so households share one backend safely.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="modal-section">
+                <div className="modal-section-title">2. Client-Side Cryptography &amp; Key Exchange</div>
+                <div className="modal-box">
+                  <p>
+                    All user payloads—groceries, tasks, expenses, chats, and noticeboard—are encrypted locally via{' '}
+                    <code>window.crypto.subtle</code> with zero third-party crypto dependencies:
+                  </p>
+                  <div className="formula-banner">
+                    AES-256-GCM (96-bit IV) &nbsp;·&nbsp; PBKDF2-SHA256 (250k iters) &nbsp;·&nbsp; ECDH P-256 Key Wrap
+                  </div>
+                </div>
+              </div>
+
+              <div className="modal-section">
+                <div className="modal-section-title">3. Deterministic Boot &amp; Hydration State Machine</div>
+                <div className="modal-box">
+                  <p>
+                    Eliminated 2–3s auth reload flashes using <code>auth.authStateReady()</code>, cache-metadata
+                    filtering, client-only <code>#family=&amp;k=</code> hash scrubbing via <code>history.replaceState</code>,
+                    and forced <code>getIdToken(true)</code> refreshes upon email verification:
+                  </p>
+                  <div className="state-flow">
+                    {SWAGRIHA_BOOT.map((stage, idx) => (
+                      <span className="state-step" key={stage}>
+                        <span className="state-chip">{stage}</span>
+                        {idx < SWAGRIHA_BOOT.length - 1 && <span className="state-arrow">→</span>}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="modal-section">
+                <div className="modal-section-title">4. Security Rules, Atomic Finance &amp; Adaptive UX</div>
+                <div className="modal-grid">
+                  <div className="modal-box">
+                    <h4>Multi-Tenant Rule Engine</h4>
+                    <p>
+                      Disables collection listing, enforces verified-email handshakes, validates atomic batch joins via{' '}
+                      <code>getAfter/existsAfter</code>, caps payloads (16 KB / 32 KB), and isolates 1-on-1 DM rooms by UID.
+                    </p>
+                  </div>
+                  <div className="modal-box">
+                    <h4>Atomic Financial Ledger</h4>
+                    <p>
+                      Routes every balance update through Firestore <code>runTransaction()</code> to prevent race
+                      clobbering, includes a hidden monthly-compounding savings ledger, and exports two-sheet{' '}
+                      <code>.xlsx</code> reports via SheetJS.
+                    </p>
+                  </div>
+                  <div className="modal-box">
+                    <h4>Personal Vault &amp; Passphrase Rotation</h4>
+                    <p>
+                      Private tasks use an independent per-user <code>personalVault</code> key inaccessible to family
+                      members, while admins can rotate the Family Vault passphrase without re-encrypting historical docs.
+                    </p>
+                  </div>
+                  <div className="modal-box">
+                    <h4>Solo Mode &amp; Hardening</h4>
+                    <p>
+                      Automatically suppresses multi-member modules for solo users until an invite is sent, guards
+                      disabling with <code>limit(1)</code> emptiness checks, and locks GCP keys to 6 Firebase APIs.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="project-links-row">
+                <a
+                  href="https://swagriha.web.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-link-btn accent-terracotta"
+                >
+                  Visit Live App
+                </a>
+                <a
+                  href="https://github.com/Varun987-a11/family-app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-link-btn"
+                >
+                  View Source Code
+                </a>
+                <button type="button" className="project-link-btn modal-close-footer" onClick={onClose}>
+                  Close
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+
         {projectId === 'vivaham' && (
           <>
             <div className="modal-header">
@@ -195,185 +327,85 @@ function CaseStudyModal({ projectId, onClose }) {
               </button>
             </div>
 
-            <div className="modal-section">
-              <div className="modal-section-title">1. Concurrency-Safe Date-Overlap Engine</div>
-              <div className="modal-box">
-                <p>
-                  Unlike retail e-commerce that decrements stock counts permanently, bridal and temple jewellery pieces are
-                  single-unit physical assets leased across overlapping date windows. Availability queries and checkout
-                  transactions (<code>POST /api/bookings</code>) evaluate interval intersection against active reservations
-                  (<code>PENDING</code>, <code>CONFIRMED</code>, <code>READY FOR COLLECTION</code>, <code>RENTED</code>):
-                </p>
-                <div className="formula-banner">ReqStart &lt;= BookedEnd &nbsp;AND&nbsp; ReqEnd &gt;= BookedStart</div>
-              </div>
-            </div>
-
-            <div className="modal-section">
-              <div className="modal-section-title">2. Seven-Stage Reservation Lifecycle State Machine</div>
-              <div className="modal-box">
-                <p>
-                  Supports authenticated server-synced carts and frictionless guest checkout with unique{' '}
-                  <code>JR...</code> tracking IDs across auditable operational states:
-                </p>
-                <div className="state-flow">
-                  {VIVAHAM_STAGES.map((stage, idx) => (
-                    <span key={stage} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                      <span className="state-chip">{stage}</span>
-                      {idx < VIVAHAM_STAGES.length - 1 && <span className="state-arrow">→</span>}
-                    </span>
-                  ))}
+            <div className="modal-body">
+              <div className="modal-section">
+                <div className="modal-section-title">1. Concurrency-Safe Date-Overlap Engine</div>
+                <div className="modal-box">
+                  <p>
+                    Unlike retail e-commerce that decrements stock counts permanently, bridal and temple jewellery pieces are
+                    single-unit physical assets leased across overlapping date windows. Availability queries and checkout
+                    transactions (<code>POST /api/bookings</code>) evaluate interval intersection against active reservations
+                    (<code>PENDING</code>, <code>CONFIRMED</code>, <code>READY FOR COLLECTION</code>, <code>RENTED</code>):
+                  </p>
+                  <div className="formula-banner">ReqStart &lt;= BookedEnd &nbsp;AND&nbsp; ReqEnd &gt;= BookedStart</div>
                 </div>
               </div>
-            </div>
 
-            <div className="modal-section">
-              <div className="modal-section-title">3. Auth, Cloud Media &amp; Production Ops</div>
-              <div className="modal-grid">
+              <div className="modal-section">
+                <div className="modal-section-title">2. Seven-Stage Reservation Lifecycle State Machine</div>
                 <div className="modal-box">
-                  <h4>Dual Auth &amp; Obscured Admin RBAC</h4>
                   <p>
-                    Google Identity Services OAuth 2.0 for customers, paired with an unlinked admin entry (<code>/studio-vault-access</code>)
-                    enforcing bcryptjs password hashing, JWT Bearer interceptors, and role-guard middleware.
+                    Supports authenticated server-synced carts and frictionless guest checkout with unique{' '}
+                    <code>JR...</code> tracking IDs across auditable operational states:
                   </p>
-                </div>
-                <div className="modal-box">
-                  <h4>Direct Cloudinary Media Streaming</h4>
-                  <p>
-                    Multer parses multipart uploads and streams product photography directly to Cloudinary&apos;s REST API so
-                    files never touch ephemeral Render container storage.
-                  </p>
-                </div>
-                <div className="modal-box">
-                  <h4>Real-Time Vault &amp; Calendar Console</h4>
-                  <p>
-                    Aggregates parallel telemetry for KPIs, derives live physical vault badges (Available, On Hold, Out on Rental),
-                    and syncs status actions with a monthly booking calendar.
-                  </p>
-                </div>
-                <div className="modal-box">
-                  <h4>Production Hardening</h4>
-                  <p>
-                    Decoupled Vercel Edge SPA + Render (Singapore) API, origin-locked CORS, post-launch secret rotation,
-                    and daytime cron warming (9 AM–10 PM IST) to prevent cold starts.
-                  </p>
+                  <div className="state-flow">
+                    {VIVAHAM_STAGES.map((stage, idx) => (
+                      <span className="state-step" key={stage}>
+                        <span className="state-chip">{stage}</span>
+                        {idx < VIVAHAM_STAGES.length - 1 && <span className="state-arrow">→</span>}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="project-links-row" style={{ marginTop: '20px' }}>
-              <a
-                href="https://vivaham-frontend.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link-btn accent-gold"
-              >
-                Visit Live Production App
-              </a>
-            </div>
-          </>
-        )}
-
-        {projectId === 'swagriha' && (
-          <>
-            <div className="modal-header">
-              <div>
-                <div className="modal-eyebrow">Engineering Case Study · Zero-Knowledge Multi-Tenant PWA</div>
-                <h3 id="case-study-title" className="modal-title">
-                  Swagriha: Multi-Tenant Client-Encrypted Family OS
-                </h3>
-              </div>
-              <button type="button" className="modal-close" onClick={onClose} aria-label="Close modal">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              </button>
-            </div>
-
-            <div className="modal-section">
-              <div className="modal-section-title">1. Client-Side Cryptography &amp; Zero-Passphrase Key Exchange</div>
-              <div className="modal-box">
-                <p>
-                  Re-architected from a single-tenant prototype into an isolated multi-tenant SaaS architecture (<code>homesync-families-mt</code>).
-                  All user content—groceries, tasks, expenses, chat, and noticeboard—is encrypted in the browser via the Web Crypto API
-                  with zero external crypto dependencies:
-                </p>
-                <div className="formula-banner">
-                  AES-256-GCM (96-bit random IV) &nbsp;·&nbsp; PBKDF2-SHA256 (250k iters) &nbsp;·&nbsp; ECDH P-256 Device Key Wrap
+              <div className="modal-section">
+                <div className="modal-section-title">3. Auth, Cloud Media &amp; Production Ops</div>
+                <div className="modal-grid">
+                  <div className="modal-box">
+                    <h4>Dual Auth &amp; Obscured Admin RBAC</h4>
+                    <p>
+                      Google Identity Services OAuth 2.0 for customers, paired with an unlinked admin entry (<code>/studio-vault-access</code>)
+                      enforcing bcryptjs password hashing, JWT Bearer interceptors, and role-guard middleware.
+                    </p>
+                  </div>
+                  <div className="modal-box">
+                    <h4>Direct Cloudinary Media Streaming</h4>
+                    <p>
+                      Multer parses multipart uploads and streams product photography directly to Cloudinary&apos;s REST API so
+                      files never touch ephemeral Render container storage.
+                    </p>
+                  </div>
+                  <div className="modal-box">
+                    <h4>Real-Time Vault &amp; Calendar Console</h4>
+                    <p>
+                      Aggregates parallel telemetry for KPIs, derives live physical vault badges (Available, On Hold, Out on Rental),
+                      and syncs status actions with a monthly booking calendar.
+                    </p>
+                  </div>
+                  <div className="modal-box">
+                    <h4>Production Hardening</h4>
+                    <p>
+                      Decoupled Vercel Edge SPA + Render (Singapore) API, origin-locked CORS, post-launch secret rotation,
+                      and daytime cron warming (9 AM–10 PM IST) to prevent cold starts.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="modal-section">
-              <div className="modal-section-title">2. Deterministic Boot &amp; Hydration State Machine</div>
-              <div className="modal-box">
-                <p>
-                  Eliminated 2–3s auth reload flashes using <code>auth.authStateReady()</code>, cache-metadata filtering,
-                  client-only <code>#family=&amp;k=</code> hash scrubbing via <code>history.replaceState</code>, and forced{' '}
-                  <code>getIdToken(true)</code> refreshes upon email verification:
-                </p>
-                <div className="state-flow">
-                  {SWAGRIHA_BOOT.map((stage, idx) => (
-                    <span key={stage} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                      <span className="state-chip">{stage}</span>
-                      {idx < SWAGRIHA_BOOT.length - 1 && <span className="state-arrow">→</span>}
-                    </span>
-                  ))}
-                </div>
+              <div className="project-links-row">
+                <a
+                  href="https://vivaham-frontend.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-link-btn accent-gold"
+                >
+                  Visit Live App
+                </a>
+                <button type="button" className="project-link-btn modal-close-footer" onClick={onClose}>
+                  Close
+                </button>
               </div>
-            </div>
-
-            <div className="modal-section">
-              <div className="modal-section-title">3. Firestore Security, Atomic Finance &amp; Adaptive UX</div>
-              <div className="modal-grid">
-                <div className="modal-box">
-                  <h4>200+ Line Multi-Tenant Rule Engine</h4>
-                  <p>
-                    Disables collection listing, enforces verified-email handshakes, validates atomic batch joins via{' '}
-                    <code>getAfter/existsAfter</code>, caps encrypted payloads (16 KB / 32 KB), and isolates 1-on-1 DM rooms by UID.
-                  </p>
-                </div>
-                <div className="modal-box">
-                  <h4>Atomic Financial Ledger &amp; Compounding</h4>
-                  <p>
-                    Routes every balance mutation through Firestore <code>runTransaction()</code> to prevent concurrent overwrites,
-                    includes a hidden monthly-compounding savings engine, and exports two-sheet <code>.xlsx</code> reports via SheetJS.
-                  </p>
-                </div>
-                <div className="modal-box">
-                  <h4>Personal Vault &amp; Passphrase Rotation</h4>
-                  <p>
-                    Personal tasks use an independent per-user <code>personalVault</code> key inaccessible to family members, while
-                    admins can rotate the Family Vault passphrase without re-encrypting historical docs.
-                  </p>
-                </div>
-                <div className="modal-box">
-                  <h4>Solo Mode &amp; Infrastructure Hardening</h4>
-                  <p>
-                    Automatically suppresses multi-member modules for solo users until an invite is sent, guards module removal
-                    with <code>limit(1)</code> emptiness checks, and locks GCP API keys down to 6 required Firebase services.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="project-links-row" style={{ marginTop: '20px' }}>
-              <a
-                href="https://swagriha.web.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link-btn accent-terracotta"
-              >
-                Visit Live Production App
-              </a>
-              <a
-                href="https://github.com/Varun987-a11/family-app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link-btn"
-              >
-                View Source Code
-              </a>
             </div>
           </>
         )}
@@ -395,65 +427,73 @@ function CaseStudyModal({ projectId, onClose }) {
               </button>
             </div>
 
-            <div className="modal-section">
-              <div className="modal-section-title">1. Soft-Voting Heterogeneous Ensemble &amp; Benchmark</div>
-              <div className="modal-box">
-                <p>
-                  Benchmarked <strong>11 deep learning architectures</strong> (MaxViT, Swin Transformer, SigLIP, DeiT-Small, CoAtNet,
-                  MobileNetV2, ViT, ResNet50, ResNet18, DINOv2, DenseNet121) on 3,829 balanced rice leaf images across 6 classes
-                  (80/10/10 leak-free split). Fusing three complementary paradigms eliminated single-model edge-case errors:
-                </p>
-                <div className="formula-banner">
-                  P_ens(c | x) = (1 / 3) · [ P_MobileNetV2(c|x) + P_MaxViT(c|x) + P_Swin(c|x) ] &nbsp;⇒&nbsp; ŷ = argmax P_ens
-                </div>
-                <div className="benchmark-row">
-                  <div className="benchmark-stat">
-                    <strong>99.48%</strong>
-                    <span>Isolated Test Acc (381/383)</span>
+            <div className="modal-body">
+              <div className="modal-section">
+                <div className="modal-section-title">1. Soft-Voting Heterogeneous Ensemble &amp; Benchmark</div>
+                <div className="modal-box">
+                  <p>
+                    Benchmarked <strong>11 deep learning architectures</strong> (MaxViT, Swin Transformer, SigLIP, DeiT-Small, CoAtNet,
+                    MobileNetV2, ViT, ResNet50, ResNet18, DINOv2, DenseNet121) on 3,829 balanced rice leaf images across 6 classes
+                    (80/10/10 leak-free split). Fusing three complementary paradigms eliminated single-model edge-case errors:
+                  </p>
+                  <div className="formula-banner">
+                    P_ens(c | x) = (1 / 3) · [ P_MobileNetV2(c|x) + P_MaxViT(c|x) + P_Swin(c|x) ] ⇒ ŷ = argmax P_ens
                   </div>
-                  <div className="benchmark-stat">
-                    <strong>~99.4%</strong>
-                    <span>Macro Precision / Recall / F1</span>
-                  </div>
-                  <div className="benchmark-stat">
-                    <strong>11 Models</strong>
-                    <span>Benchmarked + Ablated</span>
+                  <div className="benchmark-row">
+                    <div className="benchmark-stat">
+                      <strong>99.48%</strong>
+                      <span>Isolated Test Acc (381/383)</span>
+                    </div>
+                    <div className="benchmark-stat">
+                      <strong>~99.4%</strong>
+                      <span>Macro Precision / Recall / F1</span>
+                    </div>
+                    <div className="benchmark-stat">
+                      <strong>11 Models</strong>
+                      <span>Benchmarked + Ablated</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div className="modal-section">
-              <div className="modal-section-title">2. Four-Stage Fault-Tolerant Inference Pipeline</div>
-              <div className="modal-grid">
-                <div className="modal-box">
-                  <h4>Stage 1: HSV Chromaticity Pre-Filter</h4>
-                  <p>
-                    Converts uploads to HSV color space to verify organic foliar chromaticity before neural inference. Non-leaf
-                    images are rejected immediately with <code>HTTP 400 Bad Request</code>, preventing softmax hallucinations.
-                  </p>
+              <div className="modal-section">
+                <div className="modal-section-title">2. Four-Stage Fault-Tolerant Inference Pipeline</div>
+                <div className="modal-grid">
+                  <div className="modal-box">
+                    <h4>Stage 1: HSV Chromaticity Pre-Filter</h4>
+                    <p>
+                      Converts uploads to HSV color space to verify organic foliar chromaticity before neural inference. Non-leaf
+                      images are rejected immediately with <code>HTTP 400 Bad Request</code>, preventing softmax hallucinations.
+                    </p>
+                  </div>
+                  <div className="modal-box">
+                    <h4>Stage 2: Cross-Framework FastAPI Runtime</h4>
+                    <p>
+                      Co-hosts TensorFlow/Keras (MobileNetV2) and PyTorch <code>timm</code> (MaxViT + Swin Transformer) in memory at
+                      startup behind <code>POST /api/predict</code> with native per-framework preprocessing.
+                    </p>
+                  </div>
+                  <div className="modal-box">
+                    <h4>Stage 3: Transparent Consensus Telemetry</h4>
+                    <p>
+                      Streams both the final soft-voting diagnosis and individual base-model class predictions &amp; confidence
+                      scores to the React + Vite + Tailwind CSS dashboard.
+                    </p>
+                  </div>
+                  <div className="modal-box">
+                    <h4>Stage 4: Gemini Advisory &amp; Docker Stack</h4>
+                    <p>
+                      Queries the Gemini LLM API for actionable fungicide &amp; field protocols with a sub-ms pre-cached fallback
+                      layer, containerized across <code>cropresq-backend</code> and <code>cropresq-frontend</code>.
+                    </p>
+                  </div>
                 </div>
-                <div className="modal-box">
-                  <h4>Stage 2: Cross-Framework FastAPI Runtime</h4>
-                  <p>
-                    Co-hosts TensorFlow/Keras (MobileNetV2) and PyTorch <code>timm</code> (MaxViT + Swin Transformer) in memory at
-                    startup behind <code>POST /api/predict</code> with native per-framework preprocessing.
-                  </p>
-                </div>
-                <div className="modal-box">
-                  <h4>Stage 3: Transparent Consensus Telemetry</h4>
-                  <p>
-                    Streams both the final soft-voting diagnosis and individual base-model class predictions &amp; confidence
-                    scores to the React + Vite + Tailwind CSS dashboard.
-                  </p>
-                </div>
-                <div className="modal-box">
-                  <h4>Stage 4: Gemini Advisory &amp; Docker Stack</h4>
-                  <p>
-                    Queries the Gemini LLM API for actionable fungicide &amp; field protocols with a sub-ms pre-cached fallback
-                    layer, containerized across <code>cropresq-backend</code> and <code>cropresq-frontend</code>.
-                  </p>
-                </div>
+              </div>
+
+              <div className="project-links-row">
+                <button type="button" className="project-link-btn accent-emerald modal-close-footer" onClick={onClose}>
+                  Close
+                </button>
               </div>
             </div>
           </>
@@ -466,7 +506,11 @@ function CaseStudyModal({ projectId, onClose }) {
 function MlCoverArt() {
   return (
     <div className="ml-cover-art" aria-hidden="true">
-      <svg width="280" height="150" viewBox="0 0 280 150" fill="none">
+      <svg
+        viewBox="0 0 280 150"
+        fill="none"
+        style={{ width: '100%', maxWidth: '300px', height: 'auto', display: 'block' }}
+      >
         <rect x="8" y="34" width="66" height="82" rx="12" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.45)" />
         <text x="41" y="64" textAnchor="middle" fill="#a7f3d0" fontSize="9.5" fontFamily="JetBrains Mono, monospace">HSV GATE</text>
         <text x="41" y="81" textAnchor="middle" fill="#6ee7b7" fontSize="8" fontFamily="JetBrains Mono, monospace">OOD FILTER</text>
@@ -501,7 +545,7 @@ export default function Projects() {
     : PROJECTS.filter((p) => p.category === filter)
 
   return (
-    <TiltCard className="glass-card">
+    <TiltCard className="glass-card projects-wrapper-card">
       <div className="section-header-row">
         <div>
           <div className="section-label">selected work</div>

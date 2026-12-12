@@ -121,6 +121,14 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
+          <a
+            href="/Varun_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+          >
+            Resume (PDF) ↗
+          </a>
         </div>
       )}
     </header>

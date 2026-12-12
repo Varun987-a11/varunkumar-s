@@ -3,23 +3,23 @@ import TiltCard from './TiltCard.jsx'
 const PILLARS = [
   {
     title: 'Full-Stack Systems',
-    sub: 'End-to-end architecture from Mongoose/SQL schemas to responsive React SPAs.',
+    sub: 'End-to-end architecture from Mongoose/Firestore schemas to responsive React SPAs.',
   },
   {
-    title: 'State & Concurrency',
-    sub: 'Interval-overlap validation, RBAC guards, and deterministic workflows.',
+    title: 'Security & Concurrency',
+    sub: 'Client-side Web Crypto E2EE, RBAC guards, and transaction-safe state flows.',
   },
   {
     title: 'Applied ML & PWAs',
-    sub: 'Vision model benchmarking and offline-capable Progressive Web Apps.',
+    sub: 'Vision ensemble benchmarking and offline-capable Progressive Web Apps.',
   },
 ]
 
 const SNAPSHOT = [
-  { key: 'Education', val: 'B.E. CSE · AJIET (7.92 CGPA)' },
+  { key: 'Solo Product', val: 'Swagriha · Multi-Tenant E2EE' },
   { key: 'Client Build', val: 'VIVAHAM Rental Platform' },
-  { key: 'Live SaaS PWA', val: 'Swagriha · E2EE Multi-Tenant' },
   { key: 'ML System', val: 'CropResQ · 99.48% Ensemble' },
+  { key: 'Education', val: 'B.E. CSE · AJIET (7.92 CGPA)' },
 ]
 
 export default function About() {
@@ -36,10 +36,10 @@ export default function About() {
           <strong>Computer Science &amp; Engineering</strong> student at{' '}
           <span className="em">AJ Institute of Engineering and Technology, Mangaluru</span>.
           <br /><br />
-          I build reliable, production-grade web platforms that solve concrete operational problems—from
-          eliminating double-booking contention for single-unit bridal jewellery at{' '}
-          <span className="em">VIVAHAM</span>, to zero-knowledge client-encrypted household coordination in{' '}
-          <span className="em">Swagriha</span> and containerized rice leaf diagnostics in{' '}
+          I build reliable, production-grade software that solves everyday operational problems—from
+          creating <span className="em">Swagriha</span> solo as a household coordination concept and recently shipping
+          its zero-knowledge multi-tenant SaaS architecture, to eliminating double-booking contention at{' '}
+          <span className="em">VIVAHAM</span> and deploying a containerized vision ensemble in{' '}
           <span className="em">CropResQ</span>.
           <br /><br />
           Alongside shipping full-stack products, I continuously sharpen my foundations in{' '}

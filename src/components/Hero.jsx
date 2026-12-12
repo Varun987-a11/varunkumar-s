@@ -11,8 +11,8 @@ const PHRASES = [
 const METRICS = [
   { value: '2', label: 'Live Production Apps' },
   { value: '7+', label: 'Engineered Projects' },
+  { value: '99.48%', label: 'CropResQ ML Accuracy' },
   { value: '7.92', label: 'B.E. CSE CGPA' },
-  { value: '1st', label: 'AJIET Startup Winner' },
 ]
 
 export default function Hero() {
@@ -68,8 +68,8 @@ export default function Hero() {
 
           <p className="hero-desc">
             Final-year Computer Science &amp; Engineering student building{' '}
-            <strong>concurrency-safe full-stack platforms</strong>,{' '}
-            <strong>client-encrypted multi-tenant PWAs</strong>, and{' '}
+            <strong>client-encrypted multi-tenant PWAs</strong>,{' '}
+            <strong>concurrency-safe full-stack platforms</strong>, and{' '}
             <strong>containerized ML vision ensembles</strong>—from schema design to production edge deployment.
           </p>
         </div>
