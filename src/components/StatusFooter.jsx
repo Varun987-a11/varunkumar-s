@@ -1,28 +1,45 @@
 import { useEffect, useState } from 'react'
 
-const MESSAGES = ['SYSTEM STATUS: OPTIMAL', 'INITIALIZING PORTFOLIO...', 'DEPLOYING MODULES...', 'BUILDING IDEAS...']
+const MESSAGES = [
+  'SYSTEM STATUS: OPTIMAL',
+  'MERN · REACT · NODE · ML',
+  'DEPLOYED ON VERCEL EDGE',
+  'BUILDING CLEAN SYSTEMS',
+]
 
 export default function StatusFooter() {
   const [idx, setIdx] = useState(0)
   const [visible, setVisible] = useState(true)
 
   useEffect(() => {
+    let timeoutId
     const interval = setInterval(() => {
       setVisible(false)
-      const t = setTimeout(() => {
+      timeoutId = setTimeout(() => {
         setIdx((prev) => (prev + 1) % MESSAGES.length)
         setVisible(true)
-      }, 350)
-      return () => clearTimeout(t)
-    }, 3200)
-    return () => clearInterval(interval)
+      }, 300)
+    }, 3400)
+    return () => {
+      clearInterval(interval)
+      clearTimeout(timeoutId)
+    }
   }, [])
 
   return (
     <footer className="status-footer">
       <div className="status-line">
-        <div className="status-dot-anim" />
-        <span style={{ opacity: visible ? 1 : 0 }}>{MESSAGES[idx]}</span>
+        <span className="status-dot-anim" />
+        <span style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.3s ease' }}>
+          {MESSAGES[idx]}
+        </span>
+      </div>
+
+      <div className="footer-meta">
+        <span>© {new Date().getFullYear()} Varun Kumar S</span>
+        <a href="#s-hero" className="back-to-top">
+          ↑ Top
+        </a>
       </div>
     </footer>
   )

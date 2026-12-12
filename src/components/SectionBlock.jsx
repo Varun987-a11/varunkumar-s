@@ -12,15 +12,15 @@ export default function SectionBlock({ id, children }) {
           if (entry.isIntersecting) el.classList.add('visible')
         })
       },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
     )
     observer.observe(el)
     return () => observer.disconnect()
   }, [])
 
   return (
-    <div ref={ref} id={id} className="section-block">
+    <section ref={ref} id={id} className="section-block">
       {children}
-    </div>
+    </section>
   )
 }

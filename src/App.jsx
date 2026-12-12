@@ -1,5 +1,5 @@
 import BackgroundFX from './components/BackgroundFX.jsx'
-import NavDots from './components/NavDots.jsx'
+import Navbar from './components/Navbar.jsx'
 import SectionBlock from './components/SectionBlock.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
@@ -15,23 +15,7 @@ export default function App() {
   return (
     <>
       <BackgroundFX />
-
-      <header>
-        <img
-          src="/logo.png"
-          alt="VKS Logo"
-          className="sticky-logo"
-          onError={(e) => { e.target.style.display = 'none' }}
-        />
-        <img
-          src="/profile.png"
-          alt="Varun Kumar S"
-          className="nav-profile"
-          onError={(e) => { e.target.style.display = 'none' }}
-        />
-      </header>
-
-      <NavDots />
+      <Navbar />
 
       <main className="main-wrapper">
         <SectionBlock id="s-hero"><Hero /></SectionBlock>
@@ -39,10 +23,19 @@ export default function App() {
         <SectionBlock id="s-skills"><Skills /></SectionBlock>
         <SectionBlock id="s-projects"><Projects /></SectionBlock>
         <SectionBlock id="s-exp"><Experience /></SectionBlock>
-        <SectionBlock id="s-achieve"><Achievements /></SectionBlock>
-        <SectionBlock id="s-hobby"><Hobby /></SectionBlock>
+
+        <SectionBlock id="s-achieve">
+          <div className="bento-equal">
+            <Achievements />
+            <Hobby />
+          </div>
+        </SectionBlock>
+
         <SectionBlock id="s-contact"><Contact /></SectionBlock>
-        <div className="section-block visible"><StatusFooter /></div>
+
+        <div className="section-block visible">
+          <StatusFooter />
+        </div>
       </main>
     </>
   )

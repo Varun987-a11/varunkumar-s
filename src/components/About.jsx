@@ -1,18 +1,83 @@
 import TiltCard from './TiltCard.jsx'
 
+const PILLARS = [
+  {
+    title: 'Full-Stack Systems',
+    sub: 'End-to-end architecture from Mongoose/SQL schemas to responsive React SPAs.',
+  },
+  {
+    title: 'State & Concurrency',
+    sub: 'Interval-overlap validation, RBAC guards, and deterministic workflows.',
+  },
+  {
+    title: 'Applied ML & PWAs',
+    sub: 'Vision model benchmarking and offline-capable Progressive Web Apps.',
+  },
+]
+
+const SNAPSHOT = [
+  { key: 'Education', val: 'B.E. CSE · AJIET (7.92 CGPA)' },
+  { key: 'Client Build', val: 'VIVAHAM Rental Platform' },
+  { key: 'Live SaaS PWA', val: 'Swagriha · E2EE Multi-Tenant' },
+  { key: 'ML System', val: 'CropResQ · 99.48% Ensemble' },
+]
+
 export default function About() {
   return (
-    <TiltCard className="card tilt-card">
-      <div className="section-label">about</div>
-      <h2 className="section-title">Who I Am</h2>
-      <p className="about-text">
-        Hi, I'm <strong>Varun Kumar S</strong>, a final-year <strong>Computer Science & Engineering</strong> student at{' '}
-        <span className="em">AJ Institute of Engineering and Technology, Mangaluru</span> (CGPA: 7.88).
-        <br /><br />
-        I really enjoy building reliable, full-stack web platforms that solve practical, everyday problems. My current focus is on designing clean, user-centric systems while continually strengthening my core foundations in <span className="em">Data Structures & Algorithms</span>.
-        <br /><br />
-        I have a strong appreciation for thoughtful systems architecture, pragmatic design, and writing clean backend logic that makes complex user experiences feel intuitive. Ultimately, my goal is to build software that is both robust and genuinely helpful—an approach I focused on while developing <span className="em">Swagriha</span>, a progressive web app designed to streamline daily household routines.
-      </p>
-    </TiltCard>
+    <div className="bento-two">
+      <TiltCard className="glass-card">
+        <div className="section-header">
+          <div className="section-label">about</div>
+          <h2 className="section-title">Engineering with Pragmatism</h2>
+        </div>
+
+        <p className="about-text">
+          Hi, I&apos;m <strong>Varun Kumar S</strong>, a final-year{' '}
+          <strong>Computer Science &amp; Engineering</strong> student at{' '}
+          <span className="em">AJ Institute of Engineering and Technology, Mangaluru</span>.
+          <br /><br />
+          I build reliable, production-grade web platforms that solve concrete operational problems—from
+          eliminating double-booking contention for single-unit bridal jewellery at{' '}
+          <span className="em">VIVAHAM</span>, to zero-knowledge client-encrypted household coordination in{' '}
+          <span className="em">Swagriha</span> and containerized rice leaf diagnostics in{' '}
+          <span className="em">CropResQ</span>.
+          <br /><br />
+          Alongside shipping full-stack products, I continuously sharpen my foundations in{' '}
+          <span className="em">Data Structures &amp; Algorithms</span>, system topology, and clean backend API design.
+        </p>
+
+        <div className="pillars-row">
+          {PILLARS.map((p) => (
+            <div className="pillar-chip" key={p.title}>
+              <div className="pillar-chip-title">{p.title}</div>
+              <div className="pillar-chip-sub">{p.sub}</div>
+            </div>
+          ))}
+        </div>
+      </TiltCard>
+
+      <TiltCard className="glass-card focus-card">
+        <div>
+          <div className="section-header">
+            <div className="section-label">snapshot</div>
+            <h2 className="section-title">Current Focus</h2>
+          </div>
+
+          <div className="focus-list">
+            {SNAPSHOT.map((item) => (
+              <div className="focus-row" key={item.key}>
+                <span className="focus-key">{item.key}</span>
+                <span className="focus-val">{item.val}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="focus-row" style={{ borderColor: 'rgba(56, 189, 248, 0.25)', background: 'rgba(56, 189, 248, 0.05)' }}>
+          <span className="focus-key" style={{ color: '#7dd3fc' }}>Core Goal</span>
+          <span className="focus-val">Clean, Scalable Software</span>
+        </div>
+      </TiltCard>
+    </div>
   )
 }
