@@ -38,7 +38,7 @@ export default function StatusFooter() {
       <div className="footer-meta">
         <span>© {new Date().getFullYear()} Varun Kumar S</span>
         <a href="#s-hero" className="back-to-top">
-          ↑ Top
+          ↑ Back to Top
         </a>
       </div>
     </footer>
