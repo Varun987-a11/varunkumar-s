@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import TiltCard from './TiltCard.jsx'
 
 const FILTERS = [
@@ -31,7 +32,7 @@ const PROJECTS = [
     ],
     tags: ['React 19', 'Vite 8', 'Firebase 12', 'Web Crypto API', 'Firestore Rules', 'SheetJS', 'PWA'],
     demo: 'https://swagriha.web.app',
-    github: 'https://github.com/Varun987-a11/family-app',
+    repoBadge: 'Private Repo',
   },
   {
     id: 'vivaham',
@@ -55,6 +56,7 @@ const PROJECTS = [
     ],
     tags: ['React', 'Redux Toolkit', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB Atlas', 'Cloudinary', 'JWT'],
     demo: 'https://vivaham-frontend.vercel.app',
+    repoBadge: 'Private Client Repo',
   },
   {
     id: 'cropresq',
@@ -76,6 +78,7 @@ const PROJECTS = [
       'FastAPI + Gemini Advisory + Docker',
     ],
     tags: ['PyTorch (timm)', 'TensorFlow / Keras', 'FastAPI', 'OpenCV HSV', 'Gemini API', 'React', 'Docker'],
+    footerNote: 'Containerized System · 2026',
   },
   {
     id: 'noisescope',
@@ -84,10 +87,10 @@ const PROJECTS = [
     alt: 'NoiseScope acoustic urban mapping preview',
     status: 'status-active',
     statusLabel: 'Completed MVP',
-    roleTag: 'Full-Stack Web Audio + GIS',
-    name: 'NoiseScope — Acoustic Urban Mapping',
-    desc: 'Crowdsourced environmental noise monitoring platform combining the Web Audio API for real-time decibel sampling, Leaflet.js for geospatial heatmaps, and Chart.js for time-series analytics.',
-    tags: ['Node.js', 'Leaflet.js', 'Web Audio API', 'Chart.js'],
+    roleTag: 'Geospatial Mapping & Analytics',
+    name: 'NoiseScope — Crowdsourced Acoustic Monitoring',
+    desc: 'Geospatial web application for capturing location-based ambient noise observations and visualizing recorded trends through interactive Leaflet.js maps and Chart.js analytics dashboards.',
+    tags: ['PHP', 'JavaScript', 'MySQL', 'Leaflet.js', 'Chart.js'],
     github: 'https://github.com/Varun987-a11/NoiseScope',
   },
   {
@@ -97,10 +100,11 @@ const PROJECTS = [
     alt: 'MedixFlow clinic scheduling portal preview',
     status: 'status-active',
     statusLabel: 'Completed MVP',
-    roleTag: 'Backend Architecture & RBAC',
-    name: 'MedixFlow — Clinic Scheduling Portal',
-    desc: 'Healthcare appointment scheduling system featuring JWT authentication, role-based access control, time-slot collision validation, and clinic administrative CRUD workflows.',
-    tags: ['PHP', 'MySQL', 'JWT', 'RBAC'],
+    roleTag: 'Relational Database & Web App',
+    name: 'MedixFlow — Clinic Appointment System',
+    desc: 'Independently built clinic scheduling portal with authentication, time-slot collision checks, CRUD workflows, and an administrative dashboard backed by a relational MySQL schema.',
+    tags: ['PHP', 'MySQL', 'HTML5', 'CSS3'],
+    footerNote: 'Independent Build · 2025',
   },
   {
     id: 'cosmic-canvas',
@@ -149,16 +153,30 @@ const SWAGRIHA_BOOT = [
   '5. AppShell (Live E2EE Sync)',
 ]
 
+function LockIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </svg>
+  )
+}
+
 function CaseStudyModal({ projectId, onClose }) {
   useEffect(() => {
     function onKeyDown(e) {
       if (e.key === 'Escape') onClose()
     }
+    const prevHtmlOverflow = document.documentElement.style.overflow
+    const prevBodyOverflow = document.body.style.overflow
     window.addEventListener('keydown', onKeyDown)
+    document.documentElement.style.overflow = 'hidden'
     document.body.style.overflow = 'hidden'
+
     return () => {
       window.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = ''
+      document.documentElement.style.overflow = prevHtmlOverflow
+      document.body.style.overflow = prevBodyOverflow
     }
   }, [onClose])
 
@@ -169,7 +187,7 @@ function CaseStudyModal({ projectId, onClose }) {
         ? 'theme-cropresq'
         : ''
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop"
       role="dialog"
@@ -294,14 +312,10 @@ function CaseStudyModal({ projectId, onClose }) {
                 >
                   Visit Live App
                 </a>
-                <a
-                  href="https://github.com/Varun987-a11/family-app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link-btn"
-                >
-                  View Source Code
-                </a>
+                <span className="project-status-badge" aria-label="Private repository">
+                  <LockIcon />
+                  Private Repo
+                </span>
                 <button type="button" className="project-link-btn modal-close-footer" onClick={onClose}>
                   Close
                 </button>
@@ -402,6 +416,10 @@ function CaseStudyModal({ projectId, onClose }) {
                 >
                   Visit Live App
                 </a>
+                <span className="project-status-badge" aria-label="Private client repository">
+                  <LockIcon />
+                  Private Client Repo
+                </span>
                 <button type="button" className="project-link-btn modal-close-footer" onClick={onClose}>
                   Close
                 </button>
@@ -491,6 +509,7 @@ function CaseStudyModal({ projectId, onClose }) {
               </div>
 
               <div className="project-links-row">
+                <span className="project-status-badge">Containerized ML · 2026</span>
                 <button type="button" className="project-link-btn accent-emerald modal-close-footer" onClick={onClose}>
                   Close
                 </button>
@@ -499,7 +518,8 @@ function CaseStudyModal({ projectId, onClose }) {
           </>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
@@ -624,55 +644,64 @@ export default function Projects() {
                   ))}
                 </div>
 
-                {(p.github || p.demo || hasCaseStudy) && (
-                  <div className="project-links-row">
-                    {hasCaseStudy && (
-                      <button
-                        type="button"
-                        className={`project-link-btn ${p.btnAccent || ''}`}
-                        onClick={() => setActiveModal(p.id)}
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <rect x="3" y="3" width="7" height="7" rx="1" />
-                          <rect x="14" y="3" width="7" height="7" rx="1" />
-                          <rect x="14" y="14" width="7" height="7" rx="1" />
-                          <rect x="3" y="14" width="7" height="7" rx="1" />
-                        </svg>
-                        Architecture &amp; Details
-                      </button>
-                    )}
+                <div className="project-links-row">
+                  {hasCaseStudy && (
+                    <button
+                      type="button"
+                      className={`project-link-btn ${p.btnAccent || ''}`}
+                      onClick={() => setActiveModal(p.id)}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                      </svg>
+                      Architecture &amp; Details
+                    </button>
+                  )}
 
-                    {p.demo && (
-                      <a
-                        href={p.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link-btn"
-                      >
-                        <svg height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                          <polyline points="15 3 21 3 21 9" />
-                          <line x1="10" y1="14" x2="21" y2="3" />
-                        </svg>
-                        Live Demo
-                      </a>
-                    )}
+                  {p.demo && (
+                    <a
+                      href={p.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link-btn"
+                    >
+                      <svg height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                      Live Demo
+                    </a>
+                  )}
 
-                    {p.github && (
-                      <a
-                        href={p.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link-btn"
-                      >
-                        <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor">
-                          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
-                        </svg>
-                        Source Code
-                      </a>
-                    )}
-                  </div>
-                )}
+                  {p.github && (
+                    <a
+                      href={p.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link-btn"
+                    >
+                      <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+                      </svg>
+                      Source Code
+                    </a>
+                  )}
+
+                  {p.repoBadge && (
+                    <span className="project-status-badge" aria-label={p.repoBadge}>
+                      <LockIcon />
+                      {p.repoBadge}
+                    </span>
+                  )}
+
+                  {p.footerNote && (
+                    <span className="project-status-badge">{p.footerNote}</span>
+                  )}
+                </div>
               </div>
             </article>
           )

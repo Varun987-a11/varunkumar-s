@@ -19,7 +19,7 @@ const SNAPSHOT = [
   { key: 'Solo Product', val: 'Swagriha · Multi-Tenant E2EE' },
   { key: 'Client Build', val: 'VIVAHAM Rental Platform' },
   { key: 'ML System', val: 'CropResQ · 99.48% Ensemble' },
-  { key: 'Education', val: 'B.E. CSE · AJIET (7.92 CGPA)' },
+  { key: 'Education', val: 'B.E. CSE · AJIET (7.88 CGPA)' },
 ]
 
 export default function About() {
@@ -34,7 +34,7 @@ export default function About() {
         <p className="about-text">
           Hi, I&apos;m <strong>Varun Kumar S</strong>, a final-year{' '}
           <strong>Computer Science &amp; Engineering</strong> student at{' '}
-          <span className="em">AJ Institute of Engineering and Technology, Mangaluru</span>.
+          <span className="em">A J Institute of Engineering and Technology, Mangaluru</span>.
           <br /><br />
           I build reliable, production-grade software that solves everyday operational problems—from
           creating <span className="em">Swagriha</span> solo as a household coordination concept and recently shipping

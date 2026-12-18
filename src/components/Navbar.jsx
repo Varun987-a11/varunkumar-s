@@ -8,31 +8,58 @@ const NAV_ITEMS = [
   { id: 's-contact', label: 'Contact' },
 ]
 
+const TRACKED_IDS = ['s-hero', ...NAV_ITEMS.map((i) => i.id)]
+
 export default function Navbar() {
   const [active, setActive] = useState('s-hero')
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    let rafId = null
 
-  useEffect(() => {
-    const ids = ['s-hero', ...NAV_ITEMS.map((i) => i.id)]
-    const elements = ids.map((id) => document.getElementById(id)).filter(Boolean)
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        })
-      },
-      { threshold: 0.25, rootMargin: '-80px 0px -35% 0px' }
-    )
-    elements.forEach((el) => io.observe(el))
-    return () => io.disconnect()
+    function updateScrollState() {
+      rafId = null
+      const scrollY = window.scrollY
+      setScrolled(scrollY > 24)
+
+      const docEl = document.documentElement
+      const atBottom =
+        window.innerHeight + scrollY >= docEl.scrollHeight - 24
+
+      if (atBottom) {
+        setActive('s-contact')
+        return
+      }
+
+      const marker = Math.min(180, window.innerHeight * 0.28)
+      let current = 's-hero'
+
+      for (const id of TRACKED_IDS) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        if (el.getBoundingClientRect().top <= marker) {
+          current = id
+        }
+      }
+
+      setActive(current)
+    }
+
+    function onScroll() {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateScrollState)
+      }
+    }
+
+    updateScrollState()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   return (
@@ -58,6 +85,7 @@ export default function Navbar() {
               <a
                 href={`#${item.id}`}
                 className={`nav-link${active === item.id ? ' active' : ''}`}
+                aria-current={active === item.id ? 'location' : undefined}
               >
                 {item.label}
               </a>

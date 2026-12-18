@@ -12,7 +12,7 @@ const METRICS = [
   { value: '2', label: 'Live Production Apps' },
   { value: '7+', label: 'Engineered Projects' },
   { value: '99.48%', label: 'CropResQ ML Accuracy' },
-  { value: '7.92', label: 'B.E. CSE CGPA' },
+  { value: '7.88', label: 'B.E. CSE CGPA' },
 ]
 
 export default function Hero() {

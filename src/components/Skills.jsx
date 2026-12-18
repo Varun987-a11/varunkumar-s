@@ -4,27 +4,32 @@ const GROUPS = [
   {
     label: 'Languages',
     tone: 'cyan',
-    tags: ['C', 'C++', 'Java', 'Python', 'JavaScript', 'SQL'],
+    tags: ['JavaScript', 'TypeScript', 'Java', 'Python', 'C++', 'C', 'PHP', 'SQL'],
   },
   {
-    label: 'Frontend & State',
+    label: 'Frontend & UI',
     tone: 'cyan',
-    tags: ['React 19', 'Redux Toolkit', 'Vite', 'Tailwind CSS', 'SheetJS', 'Chart.js', 'Leaflet.js'],
+    tags: ['React 19', 'Redux Toolkit', 'Vite', 'Tailwind CSS', 'HTML5', 'CSS3', 'PWA', 'SheetJS', 'Leaflet.js', 'Chart.js'],
   },
   {
     label: 'Backend & Databases',
     tone: 'indigo',
-    tags: ['Node.js', 'Express.js', 'FastAPI', 'MongoDB Atlas', 'Firebase / Firestore', 'PHP', 'MySQL'],
+    tags: ['Node.js', 'Express.js', 'FastAPI', 'PHP', 'REST APIs', 'Multer', 'MongoDB Atlas', 'Firebase Firestore', 'MySQL'],
   },
   {
-    label: 'Security, Cloud & DevOps',
+    label: 'Security & Cloud',
     tone: 'emerald',
-    tags: ['Web Crypto (AES/ECDH)', 'Google OAuth 2.0', 'JWT & RBAC', 'Docker', 'Cloudinary', 'Vercel / Render'],
+    tags: ['Web Crypto (AES / ECDH)', 'Google OAuth 2.0', 'JWT & RBAC', 'Docker', 'Cloudinary', 'Firebase Hosting', 'Vercel / Render'],
   },
   {
     label: 'ML & Vision AI',
     tone: 'indigo',
-    tags: ['PyTorch (timm)', 'TensorFlow / Keras', 'OpenCV (HSV)', 'Gemini API', 'Scikit-learn', 'Git'],
+    tags: ['PyTorch (timm)', 'TensorFlow / Keras', 'Scikit-learn', 'OpenCV', 'MaxViT / Swin / MobileNetV2', 'Gemini API'],
+  },
+  {
+    label: 'Tools & Core CS',
+    tone: 'emerald',
+    tags: ['Git', 'GitHub', 'Linux / UNIX', 'Postman', 'VS Code', 'DSA', 'OOP', 'DBMS', 'Concurrency Control'],
   },
 ]
 

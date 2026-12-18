@@ -3,33 +3,24 @@ import TiltCard from './TiltCard.jsx'
 const TIMELINE = [
   {
     icon: '💼',
-    period: '2025 → Present',
+    period: '2025 → 2026',
     title: 'Freelance Full-Stack Web Developer',
-    sub: 'Client Build — VIVAHAM Bridal Couture & Temple Jewellery Rental Platform',
+    sub: 'Client Delivery — VIVAHAM Bridal Couture Rental Platform (Launched 2026)',
     points: [
-      'Engineered and deployed a decoupled React + Redux Toolkit SPA (Vercel) and Express/MongoDB Atlas REST API (Render Singapore) under the vivaham-dev monorepo.',
-      'Built an interval-intersection reservation engine to prevent double-bookings on single-unit assets, paired with a 7-stage administrative booking lifecycle and live vault status grid.',
-      'Implemented Google OAuth 2.0 for customers, obscured JWT + bcryptjs RBAC admin routes, direct-to-Cloudinary multipart media streaming, and production security hardening.',
+      'Architected and delivered a production MERN rental platform (Vercel + Render Singapore) with an interval-intersection booking engine to prevent double-bookings on single-unit assets.',
+      'Built a 7-stage reservation lifecycle console, dual Google OAuth 2.0 + JWT RBAC authentication, and direct Multer-to-Cloudinary image streaming.',
     ],
   },
   {
     icon: '🎓',
     period: '2023 → 2027',
     title: 'B.E. in Computer Science & Engineering',
-    sub: 'AJ Institute of Engineering & Technology, Mangaluru · CGPA: 7.92 / 10',
+    sub: 'A J Institute of Engineering and Technology, Mangaluru · CGPA: 7.88',
     points: [
       'Core coursework: Data Structures & Algorithms, Computer Networks, Operating Systems, DBMS, Object-Oriented Programming, AI, and Software Engineering.',
       'Focused on full-stack systems architecture, concurrency-safe backends, and applied computer vision research.',
     ],
-  },
-  {
-    icon: '📜',
-    period: 'Certification',
-    title: 'Java Developer Certification',
-    sub: 'Infosys Springboard (TechA)',
-    points: [
-      'Validated object-oriented architecture, core Java APIs, and structured software development fundamentals.',
-    ],
+    certNote: 'Certification: Java Developer Certification — Infosys Springboard (TechA)',
   },
 ]
 
@@ -55,6 +46,15 @@ export default function Experience() {
                 <ul className="timeline-points">
                   {item.points.map((pt) => <li key={pt}>{pt}</li>)}
                 </ul>
+              )}
+              {item.certNote && (
+                <div className="timeline-cert-note">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <circle cx="12" cy="8" r="6" />
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                  </svg>
+                  <span>{item.certNote}</span>
+                </div>
               )}
             </div>
           </div>

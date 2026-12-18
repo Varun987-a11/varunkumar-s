@@ -718,7 +718,7 @@ body::before {
   display: grid;
   grid-template-columns: 1.25fr 0.85fr;
   gap: 22px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .about-text {
@@ -768,8 +768,8 @@ body::before {
 .focus-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: 12px;
 }
 
 .focus-list {
@@ -810,7 +810,7 @@ body::before {
    ========================================================= */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -1012,11 +1012,18 @@ body::before {
 
 .cover-badge-overlay {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 12px;
+  right: 12px;
   z-index: 2;
   display: flex;
   gap: 8px;
+}
+
+.cover-badge-overlay .project-status {
+  background: rgba(6, 7, 11, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
 
 .project-body {
@@ -1166,7 +1173,8 @@ body::before {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: auto;
+  margin-top: 14px;
+  margin-bottom: 18px;
 }
 
 .project-tag {
@@ -1182,10 +1190,30 @@ body::before {
 .project-links-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: auto;
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.modal-body .project-links-row {
+  margin-top: 22px;
+}
+
+.project-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  cursor: default;
+  user-select: none;
 }
 
 .project-link-btn {
@@ -1267,7 +1295,7 @@ body::before {
   background: rgba(4, 6, 11, 0.84);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  z-index: 4000;
+  z-index: 5000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1624,6 +1652,23 @@ body::before {
   flex-shrink: 0;
 }
 
+.timeline-cert-note {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.timeline-cert-note svg {
+  color: var(--accent-2);
+  flex-shrink: 0;
+}
+
 /* =========================================================
    ACHIEVEMENTS & HOBBY BENTO ROW
    ========================================================= */
@@ -1680,6 +1725,15 @@ body::before {
   border-color: rgba(129, 140, 248, 0.22);
 }
 
+.hobby-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
 .hobby-badge {
   display: inline-flex;
   align-items: center;
@@ -1694,7 +1748,6 @@ body::before {
   background: rgba(129, 140, 248, 0.14);
   border: 1px solid rgba(129, 140, 248, 0.3);
   color: #c7d2fe;
-  margin-bottom: 12px;
 }
 
 .hobby-links {
@@ -1766,6 +1819,15 @@ body::before {
   color: #fff;
   transform: translateY(-2px);
   background: rgba(56, 189, 248, 0.07);
+}
+
+.contact-item.contact-full {
+  grid-column: 1 / -1;
+}
+
+.contact-item.contact-full .contact-detail {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .contact-item > div:last-child {
@@ -1874,6 +1936,10 @@ body::before {
     grid-template-columns: 1fr;
   }
 
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .project-card.featured .project-cover {
     min-height: 220px;
     border-right: none;
@@ -1894,6 +1960,7 @@ body::before {
 }
 
 @media (max-width: 680px) {
+  .skills-grid,
   .projects-bento,
   .pillars-row,
   .contact-grid,

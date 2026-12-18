@@ -4,8 +4,10 @@ export default function Hobby() {
   return (
     <TiltCard className="glass-card hobby-card">
       <div>
-        <div className="section-label">off the grid</div>
-        <div className="hobby-badge" style={{ marginTop: '10px' }}>Niche Pursuit · @therailbuzz</div>
+        <div className="hobby-header-meta">
+          <div className="section-label">off the grid</div>
+          <span className="hobby-badge">Niche Pursuit · @therailbuzz</span>
+        </div>
         <h2 className="section-title" style={{ marginBottom: '16px' }}>Railfanning &amp; Trainspotting</h2>
         <p className="about-text">
           Beyond software engineering, I am an avid <strong>railfan</strong>—an unconventional pursuit
